@@ -124,7 +124,6 @@ download_and_install_binary() {
     local tmp_dir=""
     local archive_path=""
     local binary_path=""
-    local backup_path=""
 
     expected="$(expected_package_name)"
     package_url="$(read_package_url "$package_url")"
@@ -149,12 +148,6 @@ download_and_install_binary() {
     fi
 
     mkdir -p "$INSTALL_DIR"
-    if [[ -f "$BIN_PATH" ]]; then
-        backup_path="$BIN_PATH.bak.$(date +%Y%m%d%H%M%S)"
-        cp "$BIN_PATH" "$backup_path"
-        info "旧程序已备份: $backup_path"
-    fi
-
     install -m 755 "$binary_path" "$BIN_PATH.new"
     mv -f "$BIN_PATH.new" "$BIN_PATH"
     rm -rf "$tmp_dir"
